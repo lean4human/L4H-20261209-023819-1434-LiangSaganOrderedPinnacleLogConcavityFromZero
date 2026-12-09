@@ -24,6 +24,30 @@
           "value": "本题考察固定峰值出现次序后，相邻大小的排列计数是否满足对数凹不等式，其中首个不等式涉及空排列。"
         }
       },
+      "review": {
+        "boundary_cases": "There is one size-zero permutation. Out-of-range labels force a zero count. At centre one the empty word gives 1² < 1·2.",
+        "correspondence": {
+          "conclusion": "Every fixed word would satisfy aₙ² ≥ aₙ₋₁aₙ₊₁ for every n ≥ 1.",
+          "correspondence": "Finite permutations are encoded using Fin n, with one added to each value for paper labels. The increasing positions, strict adjacency, equality of ordered words, and centre quantifier implement the paper’s definitions and §1 equation (1).",
+          "definitions": "Section 6.2 p. 22 specifies the local peak test. Section 8.2 pp. 34–35 uses the values at these positions and gives the ordered fibre Pinₙ(σ) and its count.",
+          "hypotheses": "Each σ is a fixed finite word of distinct positive labels. The frozen manuscript explicitly includes the empty word and reads a label out of range as an empty fibre.",
+          "reviewer": "site-review-wFMRYtd94OOmx8a4oHPIWtbSdiHlPYcAMDRAG279bIg",
+          "scope": "The frozen target is the reading starting at size zero with the empty word. Question 8.6(a) asks about the induced middle order. The companion positive-size problem retains centres n ≥ 2.",
+          "source_statement": "arXiv:2408.02782v2, §8.2, Question 8.6(b), p. 35, asks “Is the sequence (pinₙ(σ)) log-concave?” The HTML anchor is https://arxiv.org/html/2408.02782v2#S8.I4.ix2. The same text appears in arXiv:2408.02782v1 p. 33 as Question 8.7(b)."
+        },
+        "dependencies": "The target uses Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 with Lean 4.35.0. Its definitions and proposition are definitionally equal to the corresponding fixed upstream objects for the disproof.",
+        "domains": "Natural sizes n ≥ 0, permutations of the values 1 through n, and finite ordered words of distinct positive integers.",
+        "evidence": {
+          "audit_sha256": "9ab41463adf575e070487db36dd25452d21159bd685074dea036e9d56926801d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3517ab738115398bde57d50a1aa825f577870ffc83323b8a893673017e713b9b"
+        },
+        "nonvacuity": "The empty word is an admissible word in the stated domain; the word [3] is also attained by a permutation of size three.",
+        "preparer": "site-publication-f9104f04fc499dfe251de32f109ab974d13285d4",
+        "reviewer": "site-review-wFMRYtd94OOmx8a4oHPIWtbSdiHlPYcAMDRAG279bIg",
+        "source_sha256": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27",
+        "target_digest": "0849b81e9aaf8361bfd4c72e4bf5cdec6fb2eb9f2d3de470108ae8178b61700e"
+      },
       "source": {
         "authors": [
           "Jinting Liang",
@@ -35,7 +59,7 @@
         "revision": "f9104f04fc499dfe251de32f109ab974d13285d4",
         "sha256": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0849b81e9aaf8361bfd4c72e4bf5cdec6fb2eb9f2d3de470108ae8178b61700e"
     }
   }

@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Read the pinnacle values from left to right to obtain the ordered pinnacle word.",
+      "id": "pinnacle-word",
+      "lean_fragment": "((List.finRange n).filter fun j => decide (orderedPinnacleAt π j)).map π",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a finite word $\\sigma$ of distinct positive integers.",
+      "id": "fixed-word-fibre",
+      "lean_fragment": "Nat.card {π : Equiv.Perm (Fin n) // (orderedPinnacleWord π).map (fun v => v.val + 1) = σ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "hold for every integer $n\\ge 1$?",
+      "id": "log-concavity-from-zero",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → orderedPinnacleCount n σ ^ 2 ≥",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f9104f04fc499dfe251de32f109ab974d13285d4",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the size-zero interpretation of Question 8.6(b), using §1 equation (1) and including the empty ordered word. At sizes 0, 1 and 2 the empty word gives counts 1, 1 and 2. TrureTuring formalizes the resulting refutation.",
+      "credit": "Jinting Liang and Bruce E. Sagan ask this question in arXiv:2408.02782v2 as Question 8.6(b). Their 5 August 2024 preprint already contains the same question as Question 8.7(b) on p. 33. Rusu and Tenner are cited for ordered pinnacle classes. The refutation is TrureTuring’s OrderedPinnacleLogConcavity.result at commit 150fa8326d7ceb83d193426db10090878718f520.",
+      "motivation": "Fixing the order of the pinnacle values gives a family of permutation counts indexed by size. The first adjacent inequality tests the transition from the empty permutation.",
+      "statement": "For $n\\ge 0$, let $S_n$ be the permutations of $\\{1,\\ldots,n\\}$, with $S_0$ consisting of the empty permutation. For $\\pi=\\pi_1\\cdots\\pi_n\\in S_n$, a pinnacle is a value $\\pi_j$ at an internal position $1<j<n$ satisfying $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$. Read the pinnacle values from left to right to obtain the ordered pinnacle word.\n\nFix a finite word $\\sigma$ of distinct positive integers. Let $\\mathrm{Pin}_n(\\sigma)$ consist of the permutations in $S_n$ with ordered pinnacle word exactly $\\sigma$, and put $a_n=|\\mathrm{Pin}_n(\\sigma)|$. Is the sequence $(a_n)_{n\\ge 0}$ log-concave for every such $\\sigma$? That is, does\n$$a_n^2\\ge a_{n-1}a_{n+1}$$\nhold for every integer $n\\ge 1$?",
+      "title": "Liang–Sagan Question 8.6(b) on log-concavity of ordered pinnacle counts from size zero"
+    },
+    "zh": {
+      "contribution": "本题采用第 1 节式（1）从大小零起算，并允许空词。空词在大小 0、1、2 时的计数为 1、1、2，TrureTuring 形式化了由此得到的否证。",
+      "credit": "Jinting Liang 和 Bruce E. Sagan 在 arXiv:2408.02782v2 中将该题编号为 8.6(b)。2024 年 8 月 5 日的 v1 已在第 33 页以 8.7(b) 提出同一问题。论文援引 Rusu 和 Tenner 的有序峰值类。形式化否证为 TrureTuring 固定提交 150fa8326d7ceb83d193426db10090878718f520 的 OrderedPinnacleLogConcavity.result。",
+      "motivation": "固定峰值在排列中出现的次序后，按排列大小计数。第一个相邻项不等式涉及空排列。",
+      "statement": "对 $n\\ge 0$，记 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，其中 $S_0$ 只含空排列。设 $\\pi=\\pi_1\\cdots\\pi_n\\in S_n$。若 $1<j<n$ 且 $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$，则称 $\\pi_j$ 为一个峰值。将所有峰值按它们在排列中的位置从左到右列出，得到有序峰值词。\n\n固定一个由互不相同的正整数组成的有限词 $\\sigma$。令 $\\mathrm{Pin}_n(\\sigma)$ 为 $S_n$ 中有序峰值词恰为 $\\sigma$ 的排列集合，并令 $a_n=|\\mathrm{Pin}_n(\\sigma)|$。对每个这样的 $\\sigma$，数列 $(a_n)_{n\\ge 0}$ 都是对数凹的吗？也就是说，对每个整数 $n\\ge 1$，是否都有\n$$a_n^2\\ge a_{n-1}a_{n+1}$$\n成立？",
+      "title": "Liang–Sagan 问题 8.6(b) 的有序峰值计数对数凹性（从大小零开始）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-023819-1434-LiangSaganOrderedPinnacleLogConcavityFromZero",
+  "review_scope": {
+    "boundary_cases": "There is one size-zero permutation. Out-of-range labels force a zero count. At centre one the empty word gives 1² < 1·2.",
+    "correspondence": {
+      "conclusion": "Every fixed word would satisfy aₙ² ≥ aₙ₋₁aₙ₊₁ for every n ≥ 1.",
+      "correspondence": "Finite permutations are encoded using Fin n, with one added to each value for paper labels. The increasing positions, strict adjacency, equality of ordered words, and centre quantifier implement the paper’s definitions and §1 equation (1).",
+      "definitions": "Section 6.2 p. 22 specifies the local peak test. Section 8.2 pp. 34–35 uses the values at these positions and gives the ordered fibre Pinₙ(σ) and its count.",
+      "hypotheses": "Each σ is a fixed finite word of distinct positive labels. The frozen manuscript explicitly includes the empty word and reads a label out of range as an empty fibre.",
+      "reviewer": "site-review-wFMRYtd94OOmx8a4oHPIWtbSdiHlPYcAMDRAG279bIg",
+      "scope": "The frozen target is the reading starting at size zero with the empty word. Question 8.6(a) asks about the induced middle order. The companion positive-size problem retains centres n ≥ 2.",
+      "source_statement": "arXiv:2408.02782v2, §8.2, Question 8.6(b), p. 35, asks “Is the sequence (pinₙ(σ)) log-concave?” The HTML anchor is https://arxiv.org/html/2408.02782v2#S8.I4.ix2. The same text appears in arXiv:2408.02782v1 p. 33 as Question 8.7(b)."
+    },
+    "dependencies": "The target uses Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 with Lean 4.35.0. Its definitions and proposition are definitionally equal to the corresponding fixed upstream objects for the disproof.",
+    "domains": "Natural sizes n ≥ 0, permutations of the values 1 through n, and finite ordered words of distinct positive integers.",
+    "nonvacuity": "The empty word is an admissible word in the stated domain; the word [3] is also attained by a permutation of size three.",
+    "preparer": "site-publication-f9104f04fc499dfe251de32f109ab974d13285d4",
+    "reviewer": "site-review-wFMRYtd94OOmx8a4oHPIWtbSdiHlPYcAMDRAG279bIg",
+    "source_sha256": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27",
+    "target_digest": "0849b81e9aaf8361bfd4c72e4bf5cdec6fb2eb9f2d3de470108ae8178b61700e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jinting Liang",
+      "Bruce E. Sagan"
+    ],
+    "locator": "arXiv:2408.02782v2, §8.2, Question 8.6(b), printed p. 35. See the ordered class definition on p. 34 and equation (1) in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Liang and Sagan pose Question 8.6(b) in arXiv:2408.02782v2. TrureTuring later formalized a refutation of the size-zero interpretation allowing the empty word. Its declaration OrderedPinnacleLogConcavity.result at commit 150fa8326d7ceb83d193426db10090878718f520 uses the counts 1, 1, 2 at sizes 0, 1, 2 to refute the inequality centred at 1.",
+    "revision": "f9104f04fc499dfe251de32f109ab974d13285d4",
+    "sha256": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27"
+  },
+  "source_digest": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27",
+  "sources": {
+    "README.md": {
+      "sha256": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Perm\nimport Mathlib.SetTheory.Cardinal.NatCard\n\n/-- An internal position whose value is larger than both adjacent values. -/\nprivate def orderedPinnacleAt {n : ℕ} (π : Equiv.Perm (Fin n)) (j : Fin n) : Prop :=\n  ∃ l r : Fin n, l.val + 1 = j.val ∧ j.val + 1 = r.val ∧ π l < π j ∧ π r < π j\n\n/-- The pinnacle values in increasing order of position. -/\nnoncomputable def orderedPinnacleWord {n : ℕ} (π : Equiv.Perm (Fin n)) : List (Fin n) := by\n  classical\n  exact ((List.finRange n).filter fun j => decide (orderedPinnacleAt π j)).map π\n\n/-- Count permutations of size n with the given ordered word of one-based labels. -/\nnoncomputable def orderedPinnacleCount (n : ℕ) (σ : List ℕ) : ℕ :=\n  Nat.card {π : Equiv.Perm (Fin n) // (orderedPinnacleWord π).map (fun v => v.val + 1) = σ}\n\n/-- Liang and Sagan, Question 8.6(b), with sizes starting at zero and the empty word allowed. -/\ndef wishpool_target_prop : Prop :=\n  ∀ σ : List ℕ, σ.Nodup → (∀ a ∈ σ, 0 < a) →\n    ∀ n : ℕ, 1 ≤ n → orderedPinnacleCount n σ ^ 2 ≥\n      orderedPinnacleCount (n - 1) σ * orderedPinnacleCount (n + 1) σ\n",
+    "state": "preparing",
+    "target_digest": "0849b81e9aaf8361bfd4c72e4bf5cdec6fb2eb9f2d3de470108ae8178b61700e"
+  },
+  "target_id": "proposition"
+}

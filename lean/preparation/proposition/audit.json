@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first and last positions lack a neighbour. There can be no retained position at sizes zero, one or two.",
+      "clause": "pinnacle-word",
+      "conclusion": "The resulting one-based list is the ordered word of pinnacle values in §8.2.",
+      "definitions": "Equiv.Perm (Fin n) gives all permutations of the labels 1 through n after adding one to each value. The increasing list of Fin n positions is filtered by the existence of two immediate neighbours with smaller values. Mapping the permutation reads values in positional order.",
+      "dependencies": "Mathlib finite permutations, Fin order, List.finRange, and List.filter.",
+      "hypotheses": "Both neighbours must exist and both comparisons are strict.",
+      "nonvacuity": "At size three the permutation 132 has ordered pinnacle word [3].",
+      "quantifiers": "For each natural size n, consider every permutation and every potential position.",
+      "scope_and_credit": "Section 6.2 gives the local peak comparison and §8.2 counts the values in positional order. Liang and Sagan cite Rusu and Tenner [RT21] for the ordered-pinnacle construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word satisfies both word hypotheses. If any label exceeds n, no permutation lies in the fibre.",
+      "clause": "fixed-word-fibre",
+      "conclusion": "For any size n this cardinality is the paper’s pinₙ(σ) for the fixed word.",
+      "definitions": "Nat.card counts exactly the finite subtype of permutations whose ordered list of one-based pinnacle values equals σ.",
+      "dependencies": "Mathlib Nat.card and the finite permutation subtype.",
+      "hypotheses": "List.Nodup and positivity of every member implement the distinct positive labels. There is no attainability hypothesis on σ.",
+      "nonvacuity": "At size zero there is one permutation and its word is empty. At size three the word [3] is attained.",
+      "quantifiers": "A single finite word σ is chosen before n and used at every size.",
+      "scope_and_credit": "The definition is in arXiv v2 §8.2, printed p. 34. The frozen assumptions state the empty-word convention, which the source leaves implicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty word the counts at sizes (0, 1, 2) are (1, 1, 2), so the first inequality fails.",
+      "clause": "log-concavity-from-zero",
+      "conclusion": "The positive universal assertion formalizes the question whether the sequence starting at size zero is log-concave.",
+      "definitions": "The target compares the square of the centre count to the product of the counts at n − 1 and n + 1, all with the same word.",
+      "dependencies": "The frozen orderedPinnacleCount definition and natural arithmetic. The independent disproof uses the pinned TrureTuring result definitionally equal to the negation of this target.",
+      "hypotheses": "The positive centre condition makes natural subtraction exact and retains the first triple (0, 1, 2).",
+      "nonvacuity": "All three fibres in that triple are nonempty and their exact cardinalities are checked in Lean.",
+      "quantifiers": "For every allowed word, the target takes all integer centres n ≥ 1, represented as natural numbers with 1 ≤ n.",
+      "scope_and_credit": "Jinting Liang and Bruce E. Sagan ask this question in arXiv:2408.02782v2, Question 8.6(b), p. 35. The same wording is attested in v1 on 5 August 2024 as Question 8.7(b), p. 33. The indexing follows §1 equation (1). Part (a) concerns a different conclusion, and the separately numbered positive-size reading starts at centre 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3517ab738115398bde57d50a1aa825f577870ffc83323b8a893673017e713b9b",
+  "repository": "lean4human/L4H-20261209-023819-1434-LiangSaganOrderedPinnacleLogConcavityFromZero",
+  "reviewer_operation": "site-review-wFMRYtd94OOmx8a4oHPIWtbSdiHlPYcAMDRAG279bIg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The ordered class and its count on v2 p. 34, Question 8.6(b) on p. 35 and the adjacent-index inequality in §1 equation (1) together support the frozen size-zero reading. The source leaves the size range and the empty word implicit in part (b). The frozen wording discloses these conventions, and the Lean target implements them with exact ordered list equality, positivity and distinctness, and every centre n ≥ 1. Both authors are named in the original record. The source year 2026 identifies the cited v2 revision. The same question is already attested in v1 in 2024 as Question 8.7(b). The known refutation covers this exact target.",
+  "source_digest": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27",
+  "target_id": "proposition"
+}
