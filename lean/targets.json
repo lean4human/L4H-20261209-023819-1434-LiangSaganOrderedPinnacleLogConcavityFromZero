@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-023819-1434-LiangSaganOrderedPinnacleLogConcavityFromZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge 0$, let $S_n$ be the permutations of $\\{1,\\ldots,n\\}$, with $S_0$ consisting of the empty permutation. For $\\pi=\\pi_1\\cdots\\pi_n\\in S_n$, a pinnacle is a value $\\pi_j$ at an internal position $1<j<n$ satisfying $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$. Read the pinnacle values from left to right to obtain the ordered pinnacle word.\n\nFix a finite word $\\sigma$ of distinct positive integers. Let $\\mathrm{Pin}_n(\\sigma)$ consist of the permutations in $S_n$ with ordered pinnacle word exactly $\\sigma$, and put $a_n=|\\mathrm{Pin}_n(\\sigma)|$. Is the sequence $(a_n)_{n\\ge 0}$ log-concave for every such $\\sigma$? That is, does\n$$a_n^2\\ge a_{n-1}a_{n+1}$$\nhold for every integer $n\\ge 1$?",
+          "title": "Liang–Sagan Question 8.6(b) on log-concavity of ordered pinnacle counts from size zero",
+          "value": "This question asks whether fixing the order of the pinnacle values imposes a log-concavity inequality on permutation counts across consecutive sizes, including the initial comparison involving the empty permutation."
+        },
+        "zh": {
+          "statement": "对 $n\\ge 0$，记 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，其中 $S_0$ 只含空排列。设 $\\pi=\\pi_1\\cdots\\pi_n\\in S_n$。若 $1<j<n$ 且 $\\pi_{j-1}<\\pi_j>\\pi_{j+1}$，则称 $\\pi_j$ 为一个峰值。将所有峰值按它们在排列中的位置从左到右列出，得到有序峰值词。\n\n固定一个由互不相同的正整数组成的有限词 $\\sigma$。令 $\\mathrm{Pin}_n(\\sigma)$ 为 $S_n$ 中有序峰值词恰为 $\\sigma$ 的排列集合，并令 $a_n=|\\mathrm{Pin}_n(\\sigma)|$。对每个这样的 $\\sigma$，数列 $(a_n)_{n\\ge 0}$ 都是对数凹的吗？也就是说，对每个整数 $n\\ge 1$，是否都有\n$$a_n^2\\ge a_{n-1}a_{n+1}$$\n成立？",
+          "title": "Liang–Sagan 问题 8.6(b) 的有序峰值计数对数凹性（从大小零开始）",
+          "value": "本题考察固定峰值出现次序后，相邻大小的排列计数是否满足对数凹不等式，其中首个不等式涉及空排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jinting Liang",
+          "Bruce E. Sagan"
+        ],
+        "locator": "arXiv:2408.02782v2, §8.2, Question 8.6(b), printed p. 35. See the ordered class definition on p. 34 and equation (1) in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Liang and Sagan pose Question 8.6(b) in arXiv:2408.02782v2. TrureTuring later formalized a refutation of the size-zero interpretation allowing the empty word. Its declaration OrderedPinnacleLogConcavity.result at commit 150fa8326d7ceb83d193426db10090878718f520 uses the counts 1, 1, 2 at sizes 0, 1, 2 to refute the inequality centred at 1.",
+        "revision": "f9104f04fc499dfe251de32f109ab974d13285d4",
+        "sha256": "d0aaffe23211f9166ae4fa7ad747dacf1afa2fc5c72161db1833df3ee2908b27"
+      },
+      "state": "preparing",
+      "target_digest": "0849b81e9aaf8361bfd4c72e4bf5cdec6fb2eb9f2d3de470108ae8178b61700e"
+    }
+  }
 }
